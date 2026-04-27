@@ -1,0 +1,675 @@
+/* ============================================================
+   Nobile Voice Salon — LP styles
+   PC固定幅デザイン（参考LPに準拠）
+============================================================ */
+
+:root {
+  --bg-base: #FAF5EE;
+  --bg-section: #F5EDE3;
+  --bg-soft: #EFE3D5;
+  --accent: #D4B5A7;
+  --accent-hover: #C49E8C;
+  --text-main: #3D332E;
+  --text-sub: #7C6D63;
+  --line: #E5D8CB;
+  --max-width: 1100px;
+}
+
+* { box-sizing: border-box; }
+html { scroll-behavior: smooth; }
+
+/* ---------- Scroll reveal ---------- */
+.reveal {
+  opacity: 0;
+  transform: translateY(28px);
+  transition: opacity .9s cubic-bezier(.22,.61,.36,1),
+              transform .9s cubic-bezier(.22,.61,.36,1);
+  will-change: opacity, transform;
+}
+.reveal.is-visible {
+  opacity: 1;
+  transform: translateY(0);
+}
+/* Image-style elements use a subtle scale-up */
+.hero-visual.reveal,
+.concept-image.reveal,
+.env-image.reveal {
+  transform: translateY(28px) scale(.98);
+}
+.hero-visual.reveal.is-visible,
+.concept-image.reveal.is-visible,
+.env-image.reveal.is-visible {
+  transform: translateY(0) scale(1);
+}
+@media (prefers-reduced-motion: reduce) {
+  .reveal,
+  .reveal.is-visible {
+    opacity: 1 !important;
+    transform: none !important;
+    transition: none !important;
+  }
+}
+body {
+  margin: 0;
+  background: var(--bg-base);
+  color: var(--text-main);
+  font-family: "Noto Sans JP", "Hiragino Kaku Gothic ProN", sans-serif;
+  font-size: 14px;
+  line-height: 1.8;
+  -webkit-font-smoothing: antialiased;
+}
+img { max-width: 100%; display: block; }
+a { color: inherit; text-decoration: none; }
+button { font-family: inherit; }
+
+.section-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 32px;
+}
+
+.eyebrow {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 13px;
+  letter-spacing: 0.18em;
+  color: var(--accent-hover);
+  margin: 0 0 14px;
+}
+.eyebrow.center { text-align: center; }
+
+.section-title {
+  font-family: "Noto Serif JP", serif;
+  font-weight: 500;
+  font-size: 28px;
+  line-height: 1.6;
+  color: var(--text-main);
+  margin: 0 0 28px;
+  letter-spacing: 0.04em;
+}
+.section-title.center { text-align: center; margin-bottom: 56px; }
+
+.arrow { display: inline-block; margin-left: 6px; transition: transform .2s ease; }
+.btn:hover .arrow,
+.text-link:hover .arrow { transform: translateX(3px); }
+
+/* ---------- Buttons ---------- */
+.btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  font-size: 13px;
+  letter-spacing: 0.06em;
+  padding: 14px 30px;
+  border-radius: 999px;
+  transition: all .2s ease;
+}
+.btn-primary {
+  background: var(--accent);
+  color: #fff;
+  box-shadow: 0 8px 18px rgba(196,158,140,.25);
+}
+.btn-primary:hover { background: var(--accent-hover); }
+.btn-outline {
+  background: #fff;
+  color: var(--text-main);
+  border: 1px solid var(--line);
+}
+.btn-outline:hover { border-color: var(--accent); }
+.btn-cta {
+  background: #fff;
+  color: var(--text-main);
+  padding: 16px 36px;
+  font-size: 14px;
+  border: 1px solid #fff;
+}
+.btn-cta:hover { background: var(--bg-soft); }
+
+.text-link {
+  display: inline-flex;
+  align-items: center;
+  font-size: 13px;
+  color: var(--text-main);
+  border-bottom: 1px solid var(--line);
+  padding-bottom: 4px;
+  margin-top: 8px;
+}
+
+/* ---------- Header ---------- */
+.header {
+  position: sticky;
+  top: 0;
+  z-index: 50;
+  background: rgba(250,245,238,.95);
+  backdrop-filter: blur(6px);
+  border-bottom: 1px solid rgba(229,216,203,.6);
+}
+.header-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 14px 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.header-logo img {
+  height: 34px;
+  width: auto;
+}
+.header-nav {
+  display: flex;
+  align-items: center;
+  gap: 28px;
+}
+.header-nav a {
+  font-size: 13px;
+  color: var(--text-main);
+  letter-spacing: 0.04em;
+  transition: color .2s ease;
+}
+.header-nav a:hover { color: var(--accent-hover); }
+.header-cta {
+  background: var(--accent);
+  color: #fff !important;
+  padding: 9px 22px;
+  border-radius: 999px;
+  font-size: 12px;
+}
+.header-cta:hover { background: var(--accent-hover); color: #fff !important; }
+
+/* ---------- Hero ---------- */
+.hero {
+  position: relative;
+  background: linear-gradient(180deg, #FAF5EE 0%, #F5EDE3 100%);
+  padding: 70px 0 0;
+}
+.hero-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 32px;
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 40px;
+  align-items: center;
+  min-height: 460px;
+}
+.hero-text { padding-right: 20px; }
+.hero-title {
+  font-family: "Noto Serif JP", serif;
+  font-weight: 500;
+  font-size: 40px;
+  line-height: 1.55;
+  letter-spacing: 0.05em;
+  margin: 0 0 26px;
+  color: var(--text-main);
+}
+.hero-lead {
+  color: var(--text-sub);
+  font-size: 13px;
+  line-height: 2;
+  margin: 0 0 32px;
+}
+.hero-visual {
+  position: relative;
+}
+.hero-visual img {
+  width: 100%;
+  border-radius: 8px;
+}
+
+/* feature strip below hero */
+.feature-strip {
+  max-width: var(--max-width);
+  margin: 50px auto 0;
+  padding: 30px 32px 60px;
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 24px;
+}
+.feature-item {
+  display: flex;
+  align-items: center;
+  gap: 16px;
+  justify-content: center;
+}
+.feature-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--line);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-hover);
+  flex-shrink: 0;
+}
+.feature-icon svg { width: 22px; height: 22px; }
+.feature-item p {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.7;
+  color: var(--text-main);
+}
+
+/* ---------- Concept ---------- */
+.concept {
+  background: var(--bg-base);
+  padding: 100px 0 110px;
+  position: relative;
+}
+.concept::before {
+  content: "";
+  position: absolute;
+  left: 0; top: 40px;
+  width: 320px; height: 240px;
+  background: url("音楽サイト LP 画像 2026年4月27日 (7).png") no-repeat left center / contain;
+  opacity: .55;
+  pointer-events: none;
+}
+.concept-grid {
+  display: grid;
+  grid-template-columns: 1fr 1.05fr;
+  gap: 80px;
+  align-items: center;
+  position: relative;
+}
+.concept-text { padding-left: 40px; }
+.concept-body {
+  color: var(--text-sub);
+  font-size: 13px;
+  line-height: 2.05;
+  margin: 0 0 18px;
+}
+.concept-image img {
+  width: 100%;
+  border-radius: 6px;
+  box-shadow: 0 14px 40px rgba(120,90,70,.10);
+}
+
+/* ---------- Reasons ---------- */
+.reasons {
+  background: var(--bg-section);
+  padding: 90px 0 100px;
+}
+.reasons-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 32px;
+  margin-top: 10px;
+}
+.reason-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 40px 28px 36px;
+  text-align: center;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.reason-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(120,90,70,.10);
+}
+.reason-icon {
+  width: 56px;
+  height: 56px;
+  border-radius: 50%;
+  background: var(--bg-base);
+  margin: 0 auto 16px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-hover);
+}
+.reason-icon svg { width: 28px; height: 28px; }
+.reason-num {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  font-size: 15px;
+  color: var(--accent-hover);
+  letter-spacing: 0.16em;
+  margin: 0 0 8px;
+}
+.reason-title {
+  font-family: "Noto Serif JP", serif;
+  font-weight: 500;
+  font-size: 17px;
+  margin: 0 0 12px;
+  color: var(--text-main);
+  letter-spacing: 0.04em;
+}
+.reason-desc {
+  font-size: 12.5px;
+  color: var(--text-sub);
+  line-height: 1.9;
+  margin: 0;
+}
+
+/* ---------- Course ---------- */
+.course {
+  background: var(--bg-base);
+  padding: 90px 0 100px;
+}
+.course-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.course-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 36px 28px 32px;
+  text-align: left;
+  transition: transform .2s ease, box-shadow .2s ease;
+}
+.course-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 14px 30px rgba(120,90,70,.10);
+}
+.course-icon {
+  width: 46px;
+  height: 46px;
+  border-radius: 50%;
+  background: var(--bg-base);
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-hover);
+  margin-bottom: 18px;
+}
+.course-icon svg { width: 22px; height: 22px; }
+.course-title {
+  font-family: "Noto Serif JP", serif;
+  font-weight: 500;
+  font-size: 16px;
+  margin: 0 0 12px;
+  color: var(--text-main);
+  letter-spacing: 0.04em;
+}
+.course-desc {
+  font-size: 12.5px;
+  color: var(--text-sub);
+  line-height: 1.9;
+  margin: 0 0 20px;
+  min-height: 48px;
+}
+.course-price {
+  font-size: 13px;
+  color: var(--text-main);
+  margin: 0;
+  padding-top: 16px;
+  border-top: 1px solid var(--line);
+  letter-spacing: 0.04em;
+}
+.course-price strong {
+  font-family: "Cormorant Garamond", serif;
+  font-weight: 500;
+  font-size: 17px;
+  margin-left: 6px;
+}
+.course-more {
+  text-align: center;
+  margin-top: 44px;
+}
+
+/* ---------- Environment ---------- */
+.environment {
+  background: var(--bg-section);
+  padding: 90px 0 100px;
+}
+.env-grid {
+  display: grid;
+  grid-template-columns: 1fr 1fr;
+  gap: 64px;
+  align-items: center;
+}
+.env-image img {
+  width: 100%;
+  border-radius: 6px;
+  box-shadow: 0 14px 40px rgba(120,90,70,.10);
+}
+.env-text { padding-left: 10px; }
+.env-lead {
+  color: var(--text-sub);
+  font-size: 13px;
+  line-height: 2;
+  margin: 0 0 32px;
+}
+.env-features {
+  display: grid;
+  grid-template-columns: repeat(4, 1fr);
+  gap: 8px;
+  margin-top: 18px;
+}
+.env-feature {
+  text-align: center;
+  font-size: 11.5px;
+  color: var(--text-main);
+  line-height: 1.55;
+  white-space: nowrap;
+}
+.env-icon {
+  width: 44px;
+  height: 44px;
+  border-radius: 50%;
+  background: #fff;
+  border: 1px solid var(--line);
+  margin: 0 auto 10px;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  color: var(--accent-hover);
+}
+.env-icon svg { width: 22px; height: 22px; }
+.env-feature p { margin: 0; }
+
+/* ---------- Voice / Testimonials ---------- */
+.voice {
+  background: var(--bg-base);
+  padding: 90px 0 100px;
+}
+.voice-grid {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  gap: 28px;
+}
+.voice-card {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 30px 26px 26px;
+  position: relative;
+}
+.quote-mark {
+  font-family: "Cormorant Garamond", serif;
+  font-size: 44px;
+  line-height: 1;
+  color: var(--accent);
+  position: absolute;
+  top: 14px;
+  left: 22px;
+}
+.voice-body {
+  margin: 28px 0 18px;
+  font-size: 13px;
+  color: var(--text-main);
+  line-height: 1.95;
+}
+.voice-meta {
+  margin: 0;
+  padding-top: 14px;
+  border-top: 1px solid var(--line);
+  font-size: 11px;
+  color: var(--text-sub);
+  letter-spacing: 0.06em;
+}
+.voice-dots {
+  margin-top: 30px;
+  display: flex;
+  justify-content: center;
+  gap: 8px;
+}
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--line);
+}
+.dot.active { background: var(--accent); }
+
+/* ---------- FAQ ---------- */
+.faq {
+  background: var(--bg-section);
+  padding: 90px 0 100px;
+  position: relative;
+}
+.faq::before {
+  content: "";
+  position: absolute;
+  left: 0; bottom: 0;
+  width: 360px; height: 220px;
+  background: url("音楽サイト LP 画像 2026年4月27日 (7).png") no-repeat left bottom / contain;
+  opacity: .35;
+  pointer-events: none;
+}
+.faq-grid {
+  display: grid;
+  grid-template-columns: 1fr 2.2fr;
+  gap: 60px;
+  align-items: start;
+  position: relative;
+}
+.faq-head .eyebrow { margin-bottom: 12px; }
+.faq-head .section-title { margin: 0; }
+.faq-list {
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.faq-item {
+  background: #fff;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  overflow: hidden;
+}
+.faq-q {
+  width: 100%;
+  background: transparent;
+  border: 0;
+  padding: 18px 22px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  cursor: pointer;
+  text-align: left;
+  font-size: 13.5px;
+  color: var(--text-main);
+}
+.q-mark {
+  font-family: "Cormorant Garamond", serif;
+  font-style: italic;
+  color: var(--accent-hover);
+  font-size: 16px;
+  flex-shrink: 0;
+}
+.q-text { flex: 1; line-height: 1.6; }
+.q-toggle {
+  font-size: 20px;
+  color: var(--accent-hover);
+  font-weight: 300;
+  transition: transform .25s ease;
+  flex-shrink: 0;
+}
+.faq-item.is-open .q-toggle { transform: rotate(45deg); }
+.faq-a {
+  max-height: 0;
+  overflow: hidden;
+  transition: max-height .3s ease;
+  padding: 0 22px;
+  color: var(--text-sub);
+  font-size: 13px;
+  line-height: 1.9;
+}
+.faq-a p { margin: 0 0 18px; }
+.faq-item.is-open .faq-a {
+  max-height: 240px;
+  padding-top: 4px;
+}
+
+/* ---------- Final CTA ---------- */
+.cta {
+  background: var(--accent) url("音楽サイト LP 画像 2026年4月27日 (8).png") no-repeat right center / auto 100%;
+  background-blend-mode: soft-light;
+  color: #fff;
+  padding: 70px 0;
+  position: relative;
+}
+.cta::after {
+  content: "";
+  position: absolute; inset: 0;
+  background: linear-gradient(90deg, rgba(212,181,167,.95) 0%, rgba(212,181,167,.65) 100%);
+  pointer-events: none;
+}
+.cta-inner {
+  position: relative;
+  z-index: 2;
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 40px;
+  display: grid;
+  grid-template-columns: 1.2fr 1fr;
+  gap: 40px;
+  align-items: center;
+}
+.cta-title {
+  font-family: "Noto Serif JP", serif;
+  font-weight: 500;
+  font-size: 24px;
+  margin: 0 0 12px;
+  letter-spacing: 0.05em;
+  color: #fff;
+}
+.cta-sub {
+  margin: 0;
+  font-size: 13px;
+  line-height: 1.9;
+  color: rgba(255,255,255,.92);
+}
+.cta-action {
+  text-align: center;
+}
+.cta-note {
+  margin: 12px 0 0;
+  font-size: 11.5px;
+  letter-spacing: 0.08em;
+  color: rgba(255,255,255,.85);
+}
+
+/* ---------- Footer ---------- */
+.footer {
+  background: var(--bg-base);
+  padding: 32px 0;
+  border-top: 1px solid var(--line);
+}
+.footer-inner {
+  max-width: var(--max-width);
+  margin: 0 auto;
+  padding: 0 32px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+}
+.footer-logo {
+  margin: 0;
+  font-family: "Cormorant Garamond", serif;
+  font-size: 16px;
+  letter-spacing: 0.08em;
+  color: var(--text-main);
+}
+.footer-copy {
+  margin: 0;
+  font-size: 11px;
+  color: var(--text-sub);
+  letter-spacing: 0.04em;
+}
